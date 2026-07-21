@@ -28,7 +28,7 @@ export default function Loja() {
       <h1 className="font-display font-semibold text-xl mb-1">Loja</h1>
       <p className="text-sm text-tinta-suave mb-6">
         Saldo para usar:{" "}
-        <span className="text-brasa-texto font-medium">
+        <span className="text-pontos font-medium">
           {activeChild?.points_usable ?? 0} pts
         </span>
       </p>
@@ -36,7 +36,7 @@ export default function Loja() {
       {itens.length === 0 ? (
         <p className="text-sm text-tinta-suave">
           Nenhum item cadastrado ainda. Cadastre em{" "}
-          <span className="text-profundo">Pais → Loja</span>.
+          <span className="text-marca">Pais → Loja</span>.
         </p>
       ) : (
         <div className="flex flex-col gap-2">

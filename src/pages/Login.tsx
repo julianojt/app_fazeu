@@ -45,7 +45,7 @@ export default function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nome@exemplo.com"
-              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo"
+              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca"
             />
           </div>
           <div>
@@ -59,12 +59,12 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo"
+              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca"
             />
           </div>
 
           {erro && (
-            <p className="text-sm text-brasa-texto bg-brasa-fundo rounded-lg px-3 py-2">
+            <p className="text-sm text-pontos bg-pontos-fundo rounded-lg px-3 py-2">
               {erro}
             </p>
           )}
@@ -72,7 +72,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={carregando}
-            className="mt-2 border border-profundo text-profundo rounded-lg py-2 text-sm font-medium hover:bg-profundo-fundo transition-colors disabled:opacity-60"
+            className="mt-2 border border-marca text-marca rounded-lg py-2 text-sm font-medium hover:bg-marca-fundo transition-colors disabled:opacity-60"
           >
             {carregando ? "Entrando..." : "Entrar"}
           </button>
@@ -80,7 +80,7 @@ export default function Login() {
 
         <p className="text-sm text-tinta-suave mt-6 text-center">
           Ainda não tem conta?{" "}
-          <Link to="/cadastro" className="text-profundo">
+          <Link to="/cadastro" className="text-marca">
             Criar conta
           </Link>
         </p>

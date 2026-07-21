@@ -57,7 +57,7 @@ export default function Progresso() {
               <span className="text-sm text-tinta-suave">
                 {dia.tasks_completed}/{dia.tasks_total} tarefas
               </span>
-              <span className="font-display font-semibold text-sm text-brasa-texto">
+              <span className="font-display font-semibold text-sm text-pontos">
                 +{dia.points_earned} pts
               </span>
             </div>

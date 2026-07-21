@@ -17,8 +17,8 @@ export default defineConfig({
         short_name: "Fazeu",
         description:
           "Rotina, autonomia e regulação emocional com reforço positivo.",
-        theme_color: "#FAF9F6",
-        background_color: "#FAF9F6",
+        theme_color: "#5142E2",
+        background_color: "#FFFFFF",
         display: "standalone",
         start_url: "/",
         lang: "pt-BR",

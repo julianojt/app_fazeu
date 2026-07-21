@@ -89,14 +89,14 @@ export default function Pais() {
             maxLength={4}
             value={pinDigitado}
             onChange={(e) => setPinDigitado(e.target.value.replace(/\D/g, ""))}
-            className="w-32 text-center text-2xl tracking-[0.5em] border border-bruma rounded-lg px-3 py-2 outline-none focus:border-profundo"
+            className="w-32 text-center text-2xl tracking-[0.5em] border border-bruma rounded-lg px-3 py-2 outline-none focus:border-marca"
           />
           {erroPin && (
-            <p className="text-sm text-brasa-texto">{erroPin}</p>
+            <p className="text-sm text-pontos">{erroPin}</p>
           )}
           <button
             type="submit"
-            className="border border-profundo text-profundo rounded-lg px-4 py-2 text-sm"
+            className="border border-marca text-marca rounded-lg px-4 py-2 text-sm"
           >
             Entrar
           </button>
@@ -120,13 +120,13 @@ export default function Pais() {
           value={nome}
           onChange={(e) => setNome(e.target.value)}
           placeholder="Nome da tarefa"
-          className="border border-bruma rounded-lg px-3 py-2 text-sm outline-none focus:border-profundo"
+          className="border border-bruma rounded-lg px-3 py-2 text-sm outline-none focus:border-marca"
         />
         <div className="flex gap-2">
           <select
             value={categoria}
             onChange={(e) => setCategoria(e.target.value)}
-            className="flex-1 border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo"
+            className="flex-1 border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca"
           >
             {CATEGORIAS.map((c) => (
               <option key={c.value} value={c.value}>
@@ -139,12 +139,12 @@ export default function Pais() {
             min={1}
             value={pontos}
             onChange={(e) => setPontos(Number(e.target.value))}
-            className="w-20 border border-bruma rounded-lg px-3 py-2 text-sm outline-none focus:border-profundo"
+            className="w-20 border border-bruma rounded-lg px-3 py-2 text-sm outline-none focus:border-marca"
           />
         </div>
         <button
           type="submit"
-          className="bg-profundo text-ceu rounded-lg py-2 text-sm font-medium"
+          className="bg-marca text-ceu rounded-lg py-2 text-sm font-medium"
         >
           Adicionar tarefa
         </button>
@@ -162,7 +162,7 @@ export default function Pais() {
               <span className="text-xs text-tinta-suave">+{t.points} pt</span>
               <button
                 onClick={() => removerTarefa(t.id)}
-                className="text-xs text-brasa-texto"
+                className="text-xs text-pontos"
               >
                 Remover
               </button>

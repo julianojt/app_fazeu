@@ -19,7 +19,7 @@ export default function BottomNav() {
           end={to === "/"}
           className={({ isActive }) =>
             `flex flex-col items-center gap-1 px-2 py-1 text-xs ${
-              isActive ? "text-profundo" : "text-tinta-suave"
+              isActive ? "text-marca" : "text-tinta-suave"
             }`
           }
         >

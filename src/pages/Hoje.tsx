@@ -18,6 +18,17 @@ const ICONES: Record<string, typeof Home> = {
   extra: Sparkles,
 };
 
+// Cada categoria de tarefa herda a cor da categoria de evolução que ela
+// desenvolve (casa→autonomia, escola→persistência etc. — ver documentação).
+// Classes escritas por extenso pro Tailwind conseguir gerar o CSS.
+const CORES: Record<string, { fundo: string; texto: string }> = {
+  casa: { fundo: "bg-cat-autonomia-fundo", texto: "text-cat-autonomia" },
+  escola: { fundo: "bg-cat-persistencia-fundo", texto: "text-cat-persistencia" },
+  saude: { fundo: "bg-cat-saude-fundo", texto: "text-cat-saude" },
+  comportamento: { fundo: "bg-cat-respeito-fundo", texto: "text-cat-respeito" },
+  extra: { fundo: "bg-cat-autorregulacao-fundo", texto: "text-cat-autorregulacao" },
+};
+
 function hojeISO() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -76,7 +87,7 @@ export default function Hoje() {
     <div className="px-5 pt-6">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-profundo flex items-center justify-center text-ceu font-display font-semibold text-base">
+          <div className="w-11 h-11 rounded-full bg-marca flex items-center justify-center text-ceu font-display font-semibold text-base">
             {activeChild.avatar ?? activeChild.name.charAt(0)}
           </div>
           <div>
@@ -91,7 +102,7 @@ export default function Hoje() {
           </div>
         </div>
         {activeChild.streak > 0 && (
-          <div className="border border-bruma rounded-lg px-2.5 py-1 text-xs text-brasa-texto flex items-center gap-1">
+          <div className="border border-bruma rounded-lg px-2.5 py-1 text-xs text-pontos flex items-center gap-1">
             <Flame size={13} /> {activeChild.streak}
           </div>
         )}
@@ -106,7 +117,7 @@ export default function Hoje() {
         </div>
         <div className="flex-1 px-4 py-3">
           <p className="text-xs text-tinta-suave">Para usar</p>
-          <p className="font-display font-semibold text-xl text-brasa-texto">
+          <p className="font-display font-semibold text-xl text-pontos">
             {activeChild.points_usable}
           </p>
         </div>
@@ -122,7 +133,7 @@ export default function Hoje() {
           </div>
           <div className="h-[3px] bg-bruma rounded-full overflow-hidden">
             <div
-              className="h-full bg-profundo rounded-full transition-all"
+              className="h-full bg-marca rounded-full transition-all"
               style={{ width: `${total ? (feitas / total) * 100 : 0}%` }}
             />
           </div>
@@ -138,24 +149,27 @@ export default function Hoje() {
       ) : tasks.length === 0 ? (
         <p className="text-sm text-tinta-suave">
           Nenhuma tarefa cadastrada ainda. Vá em{" "}
-          <span className="text-profundo">Pais → Tarefas</span> para
+          <span className="text-marca">Pais → Tarefas</span> para
           cadastrar.
         </p>
       ) : (
         <div className="flex flex-col">
           {tasks.map((task) => {
             const Icone = ICONES[task.category] ?? Sparkles;
+            const cor = CORES[task.category] ?? CORES.extra;
             const feita = concluidas.has(task.id);
             return (
               <div
                 key={task.id}
                 className="flex items-center gap-3 py-3 border-b border-bruma last:border-b-0"
               >
-                {feita ? (
-                  <Check size={17} className="text-brasa-texto" />
-                ) : (
-                  <Icone size={17} className="text-tinta-suave" strokeWidth={1.75} />
-                )}
+                <div className={`w-8 h-8 rounded-lg ${cor.fundo} flex items-center justify-center shrink-0`}>
+                  {feita ? (
+                    <Check size={15} className="text-pontos" />
+                  ) : (
+                    <Icone size={15} className={cor.texto} strokeWidth={1.75} />
+                  )}
+                </div>
                 <div className="flex-1">
                   <p
                     className={`text-sm ${
@@ -166,7 +180,7 @@ export default function Hoje() {
                   </p>
                   <p
                     className={`text-xs ${
-                      feita ? "text-brasa-texto" : "text-tinta-suave"
+                      feita ? "text-pontos" : "text-tinta-suave"
                     }`}
                   >
                     {feita ? `+${task.points} pt ganho` : `+${task.points} pt`}
@@ -175,7 +189,7 @@ export default function Hoje() {
                 {!feita && (
                   <button
                     onClick={() => concluir(task.id)}
-                    className="border border-profundo text-profundo rounded-lg px-3 py-1.5 text-sm hover:bg-profundo-fundo transition-colors"
+                    className="border border-marca text-marca rounded-lg px-3 py-1.5 text-sm hover:bg-marca-fundo transition-colors"
                   >
                     Concluir
                   </button>

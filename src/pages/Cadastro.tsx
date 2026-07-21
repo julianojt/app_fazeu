@@ -34,7 +34,7 @@ export default function Cadastro() {
             Enviamos um link de confirmação pra {email}. Depois de confirmar,
             você já pode entrar.
           </p>
-          <Link to="/login" className="text-profundo text-sm">
+          <Link to="/login" className="text-marca text-sm">
             Voltar para o login
           </Link>
         </div>
@@ -64,7 +64,7 @@ export default function Cadastro() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nome@exemplo.com"
-              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo"
+              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca"
             />
           </div>
           <div>
@@ -79,12 +79,12 @@ export default function Cadastro() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Mínimo 6 caracteres"
-              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo"
+              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca"
             />
           </div>
 
           {erro && (
-            <p className="text-sm text-brasa-texto bg-brasa-fundo rounded-lg px-3 py-2">
+            <p className="text-sm text-pontos bg-pontos-fundo rounded-lg px-3 py-2">
               {erro}
             </p>
           )}
@@ -92,7 +92,7 @@ export default function Cadastro() {
           <button
             type="submit"
             disabled={carregando}
-            className="mt-2 bg-profundo text-ceu rounded-lg py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
+            className="mt-2 bg-marca text-ceu rounded-lg py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             {carregando ? "Criando..." : "Criar conta"}
           </button>
@@ -100,7 +100,7 @@ export default function Cadastro() {
 
         <p className="text-sm text-tinta-suave mt-6 text-center">
           Já tem conta?{" "}
-          <Link to="/login" className="text-profundo">
+          <Link to="/login" className="text-marca">
             Entrar
           </Link>
         </p>

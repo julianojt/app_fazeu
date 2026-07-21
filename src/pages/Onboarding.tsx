@@ -51,7 +51,7 @@ export default function Onboarding() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Vicente"
-              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo"
+              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca"
             />
           </div>
 
@@ -65,7 +65,7 @@ export default function Onboarding() {
                   onClick={() => setAvatar(a)}
                   className={`w-11 h-11 rounded-full flex items-center justify-center text-lg border ${
                     avatar === a
-                      ? "border-profundo bg-profundo-fundo"
+                      ? "border-marca bg-marca-fundo"
                       : "border-bruma"
                   }`}
                 >
@@ -87,12 +87,12 @@ export default function Onboarding() {
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
               placeholder="0000"
-              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-profundo tracking-widest"
+              className="w-full border border-bruma rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-marca tracking-widest"
             />
           </div>
 
           {erro && (
-            <p className="text-sm text-brasa-texto bg-brasa-fundo rounded-lg px-3 py-2">
+            <p className="text-sm text-pontos bg-pontos-fundo rounded-lg px-3 py-2">
               {erro}
             </p>
           )}
@@ -100,7 +100,7 @@ export default function Onboarding() {
           <button
             type="submit"
             disabled={carregando}
-            className="bg-profundo text-ceu rounded-lg py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
+            className="bg-marca text-ceu rounded-lg py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             {carregando ? "Criando..." : "Começar"}
           </button>
